@@ -4,7 +4,7 @@ Marketing website for Six33 Consulting, a ministry and leadership consulting bus
 
 Positioning: **Faith First. Family Second. Ministry Third.** Three consulting areas (worship leadership coaching, worship production and systems, ministry leader and church systems) and a four-step service ladder. Pricing is intentionally kept off the site and discussed on the intro call.
 
-Built with Next.js (App Router), TypeScript, and Tailwind CSS. Deploys to Cloudflare Workers from GitHub. No CMS or database.
+Built with Next.js (App Router), TypeScript, and Tailwind CSS. Deploys to Cloudflare Workers from GitHub. Discovery-call and worship-leading forms save on this website. There is no HubSpot form and no CMS.
 
 ## Local setup
 
@@ -36,7 +36,7 @@ Other scripts:
 | `NEXT_PUBLIC_SITE_URL`    | Yes      | Public site URL. Used by the sitemap, robots.txt, and Open Graph tags.                   |
 | `NEXT_PUBLIC_BOOKING_URL` | Yes      | Calendly event URL for the scheduler, step two of `/book`.                               |
 
-Locally these live in `.env.local` (copy `.env.example`). Every value is public, so there are no secrets to manage: the booking form posts straight to HubSpot and the scheduler is a Calendly embed. On Cloudflare, these live in `wrangler.jsonc` under `vars`. If the site ever needs a real secret, set it in the dashboard or with `npx wrangler secret put <NAME>` rather than committing it.
+Locally these live in `.env.local` (copy `.env.example`). The public values are the site URL and the Calendly booking URL. Intake submissions are stored on the website. Locally they live in `.data/intake.json`. On Cloudflare they live in the `INTAKE` KV namespace. The CRM reads them with the private `INTAKE_READ_TOKEN` secret. Set that with `npx wrangler secret put INTAKE_READ_TOKEN` rather than committing it.
 
 ## Deploy to Cloudflare from GitHub
 
@@ -48,7 +48,7 @@ The site uses the OpenNext Cloudflare adapter (`@opennextjs/cloudflare`) and dep
    - Build command: `npx opennextjs-cloudflare build`
    - Deploy command: `npx opennextjs-cloudflare deploy`
    - Root directory: leave blank if the repo root is this folder, otherwise set it to the folder that contains `package.json`.
-4. Check the values in `wrangler.jsonc` under `vars` (`NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BOOKING_URL`) are right for production, and commit. No secrets are needed.
+4. Check the values in `wrangler.jsonc` under `vars` (`NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BOOKING_URL`) are right for production, and commit. Create the `INTAKE` KV namespace, bind it in `wrangler.jsonc`, and set the `INTAKE_READ_TOKEN` secret before relying on live intake.
 5. Save and deploy. Every push to the production branch redeploys. Other branches get preview URLs.
 6. Add your custom domain under the Worker's **Settings**, then **Domains & Routes**.
 
@@ -66,8 +66,11 @@ To deploy manually from your machine instead, run `npx wrangler login` once, the
 - `src/components/Testimonials.tsx`: hidden. Set `SHOW_TESTIMONIALS` to `true` and fill in the list to turn it on.
 - `src/components/Reveal.tsx`: the scroll-in effect. Respects `prefers-reduced-motion`.
 - `src/components/StepsTabs.tsx` and `AudienceTabs.tsx`: the interactive tab sections on the Home page.
-- `src/components/BookingEmbed.tsx`: Cal.com or Calendly iframe, driven by `NEXT_PUBLIC_BOOKING_URL`.
-- `src/app/api/contact/route.ts`: contact form handler that sends email through Resend.
+- `src/components/DiscoveryForm.tsx`: first-party discovery-call intake form on `/book`.
+- `src/components/WorshipRequestForm.tsx`: first-party guest worship leading request form.
+- `src/components/BookingEmbed.tsx`: Calendly iframe, driven by `NEXT_PUBLIC_BOOKING_URL`. After a time is picked, the booked call is saved onto the same website intake record.
+- `src/app/api/intake/route.ts`: saves form submissions and, with the private read token, lets the local CRM pull them.
+- `src/app/api/intake/call/route.ts`: records a booked discovery call against the matching intake record.
 - `src/app/globals.css`: colors, fonts, and the reveal animation. Italic accents inside headings use `<em>`.
 - `src/app/icon.svg`: favicon built from the mark.
 - `src/app/opengraph-image.tsx`: generated Open Graph image.

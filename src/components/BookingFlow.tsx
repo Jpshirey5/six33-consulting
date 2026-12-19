@@ -1,75 +1,61 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import Script from "next/script";
+import { useEffect, useRef, useState } from "react";
 import BookingEmbed from "./BookingEmbed";
-import { hubspotEmbedSrc, hubspotForm, type BookingPrefill } from "@/lib/booking";
+import DiscoveryForm, { type DiscoveryValues } from "./DiscoveryForm";
 import { site } from "@/lib/site";
-import { useHubSpotSubmit } from "./useHubSpotSubmit";
 
 /**
- * The whole booking flow, in two steps on one page.
+ * The booking flow stays on this site.
  *
- *   1. The Six33 Discovery Call form, rendered by HubSpot. Fields are managed
- *      in HubSpot, so questions change there, not here.
- *   2. Calendly, swapped in once HubSpot confirms the submission.
- *
- * Listening for the submission lives in useHubSpotSubmit, which the guest
- * worship leading form uses too.
+ *   1. A first-party intake form saves the church's details on the website.
+ *   2. Calendly opens so they can pick a discovery-call time.
  */
-
 export default function BookingFlow() {
-  const [submitted, setSubmitted] = useState(false);
-  const [prefill, setPrefill] = useState<BookingPrefill>({});
+  const [submitted, setSubmitted] = useState<DiscoveryValues | null>(null);
+  const [formError, setFormError] = useState("");
   const schedulerRef = useRef<HTMLDivElement>(null);
 
-  // Advance even when no values come back: a missing prefill is a small
-  // annoyance, but a calendar that never appears costs the booking.
-  const advance = useCallback((values: Record<string, string>) => {
-    setPrefill({
-      firstName: values.firstname,
-      lastName: values.lastname,
-      email: values.email,
-    });
-    setSubmitted(true);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("saved") === "1") {
+      setSubmitted({ id: "", firstName: "", lastName: "", email: "" });
+    }
+    const error = params.get("error");
+    if (error) setFormError(error);
   }, []);
-
-  useHubSpotSubmit(hubspotForm.formId, advance);
 
   useEffect(() => {
     if (submitted) schedulerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [submitted]);
 
-  // The two steps carry distinct keys on purpose. HubSpot's script injects its
-  // iframe into the mount div below, where React cannot see it, so without a
-  // key React reuses that same node for the scheduler and the form iframe
-  // rides along into it — leaving both steps on screen at once.
   if (submitted) {
     return (
       <div key="scheduler" ref={schedulerRef}>
         <div role="status" className="mb-6 rounded-xl bg-cream p-5">
           <p className="text-lg font-semibold text-ink">
-            Thank you{prefill.firstName ? `, ${prefill.firstName}` : ""}.
+            Thank you{submitted.firstName ? `, ${submitted.firstName}` : ""}.
           </p>
           <p className="mt-1 text-sm leading-relaxed text-stone">
             Last step: pick the time that works best for you.
           </p>
         </div>
-        <BookingEmbed prefill={prefill} />
+        <BookingEmbed
+          prefill={{
+            firstName: submitted.firstName,
+            lastName: submitted.lastName,
+            email: submitted.email,
+          }}
+          intakeId={submitted.id}
+        />
       </div>
     );
   }
 
   return (
     <div key="form">
-      <div
-        className="hs-form-frame"
-        data-region={hubspotForm.region}
-        data-portal-id={hubspotForm.portalId}
-        data-form-id={hubspotForm.formId}
-      />
-      <Script src={hubspotEmbedSrc()} strategy="afterInteractive" />
-      {/* An ad blocker or a HubSpot outage should never cost a booking. */}
+      {formError && <p className="mb-4 text-sm text-bronze-deep">{formError}</p>}
+      <DiscoveryForm onSubmit={setSubmitted} />
       <p className="mt-4 text-xs text-stone">
         Form not loading?{" "}
         <a

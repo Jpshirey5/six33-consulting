@@ -8,7 +8,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.six33consulting.com",
   email: "john@six33consulting.com",
   // Every "Book a discovery call" button points here, not straight at Calendly.
-  // /book takes their details into HubSpot first, then hands off to the calendar.
+  // /book saves their details on this website first, then hands off to the calendar.
   bookingPath: "/book",
   // The live Calendly event, used by the scheduler on the second step of /book.
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://calendly.com/six33consulting/30min",

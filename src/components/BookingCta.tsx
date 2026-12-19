@@ -16,7 +16,7 @@ type BookingCtaProps = {
 
 /**
  * The single call to action for the whole site: book the free discovery call.
- * The button opens /book, which takes their details into HubSpot and then
+ * The button opens /book, which saves their details on this website and then
  * hands off to Calendly. The line underneath is the same everywhere so the
  * next step never has to be explained twice.
  */

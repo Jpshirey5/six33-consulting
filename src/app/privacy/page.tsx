@@ -19,7 +19,7 @@ type Section = {
 };
 
 /**
- * Written to match what the site actually does: two HubSpot forms, a Calendly
+ * Written to match what the site actually does: two website forms, a Calendly
  * scheduler, and Cloudflare hosting. There is no analytics, no advertising
  * pixel, and fonts are served from this origin rather than from Google. If any
  * of that changes, this page has to change with it.
@@ -53,7 +53,7 @@ const sections: Section[] = [
     itemsIntro:
       "Running a small practice means relying on a few outside services. Each one holds part of your information under its own privacy policy.",
     items: [
-      "HubSpot hosts the forms on this site and stores what you submit as our client record system.",
+      "This website stores what you submit on the discovery-call and worship-leading forms.",
       "Calendly handles scheduling and holds what you enter when you pick a time.",
       "Cloudflare hosts and serves this website.",
     ],
@@ -62,7 +62,7 @@ const sections: Section[] = [
   {
     title: "Cookies",
     body: [
-      "This site sets no cookies of its own. The HubSpot form and the Calendly scheduler are loaded from those companies and may set their own cookies when they appear on a page. Fonts are served from this site rather than from a third party, so visiting a page does not quietly call out to anyone else.",
+      "This site sets no cookies of its own. The Calendly scheduler is loaded from Calendly and may set its own cookies when it appears on a page. Fonts are served from this site rather than from a third party, so visiting a page does not quietly call out to anyone else.",
     ],
   },
   {
@@ -103,7 +103,7 @@ export default function PrivacyPage() {
       <PageIntro
         eyebrow="Legal"
         title="Privacy policy"
-        text="Last updated October 2026. Plain language, because you should be able to tell what happens to your information without a lawyer."
+        text="Last updated December 2026. Plain language, because you should be able to tell what happens to your information without a lawyer."
       />
       <Container className="bg-cream py-16">
         <div className="mx-auto max-w-3xl space-y-4">
