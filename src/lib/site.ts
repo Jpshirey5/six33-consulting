@@ -16,6 +16,10 @@ export const site = {
     name: "John Shirey",
     title: "Founder",
     location: "Tampa Bay, Florida",
+    bio: [
+      "John is a worship leader and ministry consultant with a heart for pastors and the families standing behind them. Called to ministry at age fourteen, he brings over 15 years of ministry experience, leading worship in churches across Florida, Virginia, and New York. He continues to serve in local church ministry today, helping leaders keep faith, family, and ministry in the right order.",
+      "John’s passion for helping leaders find balance comes from living it. As a husband, a dad, and the founder of Sermon Slide Pro, he knows firsthand how ministry, family, and work compete for the same hours. Through consulting, the Six33 Framework, and practical rhythms, he helps ministry leaders deepen their walk with God, stay present at home, and serve for the long haul. He lives in the Tampa Bay area with his wife of ten years, Julia, and their five children.",
+    ],
   },
   verse: {
     reference: "Matthew 6:33 (CSB)",
@@ -23,12 +27,6 @@ export const site = {
   },
   // The one sentence that should show up everywhere.
   coreQuestion: "How do I get all of this out of my head and into a system that actually works?",
-  // Placeholder social links. Remove any you do not use.
-  social: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "YouTube", href: "https://youtube.com/" },
-    { label: "LinkedIn", href: "https://linkedin.com/" },
-  ],
 } as const;
 
 /** Headline options for the hero. Swap the index to change the homepage headline. */
@@ -55,6 +53,7 @@ export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/framework", label: "Framework" },
   { href: "/who-we-serve", label: "Who We Serve" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const faqs = [

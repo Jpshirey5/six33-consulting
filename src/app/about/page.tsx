@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
 import Container from "@/components/Container";
-import Section from "@/components/Section";
-import Reveal from "@/components/Reveal";
-import SectionHead from "@/components/SectionHead";
-import PixelArt from "@/components/PixelArt";
-import VerseBlock from "@/components/VerseBlock";
-import FinalCta from "@/components/FinalCta";
-import { Eyebrow } from "@/components/Button";
+import FounderPortrait from "@/components/FounderPortrait";
+import QuoteBand from "@/components/QuoteBand";
+import FinalCta, { VerseBand } from "@/components/FinalCta";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,104 +37,72 @@ export default function AboutPage() {
   return (
     <>
       <PageIntro
+        split
         eyebrow="About"
         title={
           <>
             I understand ministry.
             <br />
-            <em>I also understand systems.</em>
+            I also understand systems.
           </>
         }
         text="Most people who understand church ministry do not think in systems. Most people who think in systems have never run a Sunday. Six33 exists in the overlap."
+        image="/images/about-hero.jpg"
+        imageAlt="A church building"
       />
 
-      {/* Dark band, so the page alternates light and dark the way the home page does. */}
-      <Section background="ink" labelledBy="founder-heading">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:gap-10">
-          {/* `fill` on purpose: with intrinsic width/height this very tall
-              portrait (1038x1600) sets the row height itself, forcing the bio
-              card to stretch past its text and leaving a block of dead space
-              under it. Filling an absolutely positioned box means the card's
-              content decides the height and the photo matches it. */}
-          <Reveal className="relative h-[420px] overflow-hidden rounded-card bg-sand lg:h-auto">
-            <Image
-              src="/images/john-shirey.jpg"
-              alt="John Shirey, founder of Six33 Consulting"
-              fill
-              priority
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
-          </Reveal>
-          <Reveal delay={100} className="rounded-card card-light p-7 sm:p-10">
-            <Eyebrow>Our founder</Eyebrow>
-            <h2 id="founder-heading" className="mt-4 text-3xl sm:text-4xl">
-              {site.founder.name}
-            </h2>
-            <div className="mt-6 space-y-5 text-base leading-relaxed sm:text-lg">
-              <p>
-                John is a worship leader and ministry consultant with a heart for pastors and the families
-                standing behind them. Called to ministry at age fourteen, he brings over 15 years of ministry
-                experience, leading worship in churches across Florida, Virginia, and New York. He continues to
-                serve in local church ministry today, helping leaders keep faith, family, and ministry in the
-                right order.
-              </p>
-              <p>
-                John&rsquo;s passion for helping leaders find balance comes from living it. As a husband, a dad,
-                and the founder of Sermon Slide Pro, he knows firsthand how ministry, family, and work compete for
-                the same hours. Through consulting, the Six33 Framework, and practical rhythms, he helps ministry
-                leaders deepen their walk with God, stay present at home, and serve for the long haul. He lives in
-                the Tampa Bay area with his wife of ten years, Julia, and their five children.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-      </Section>
-
-      <section aria-labelledby="disciplines-heading" className="py-16 sm:py-24">
+      <section aria-labelledby="founder-heading" className="bg-white py-16 sm:py-24">
         <Container>
-          <SectionHead
-            id="disciplines-heading"
-            eyebrow="The combination"
-            title={
-              <>
-                Four things that
-                <br />
-                <em>rarely show up together.</em>
-              </>
-            }
-            text="This is the whole differentiator. Not credentials, not a methodology. Someone who has actually carried the weekend and also knows how to build the system that carries it instead."
-          />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {disciplines.map((d, i) => (
-              <Reveal as="li" key={d.title} delay={i * 70} className="flex min-h-[300px] flex-col justify-between rounded-card bg-white p-6">
-                <PixelArt seed={i + 20} count={10} className="h-14 w-28" />
-                <div>
-                  <h3 className="text-xl font-medium text-ink">{d.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone">{d.text}</p>
-                </div>
-              </Reveal>
+          <div className="grid items-center gap-10 md:grid-cols-2">
+            <FounderPortrait priority />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-deep">Our founder</p>
+              <h2 id="founder-heading" className="mt-4 font-serif text-4xl font-semibold text-ink">
+                {site.founder.name}
+              </h2>
+              <div className="mt-6 space-y-5 text-base leading-relaxed text-stone">
+                {site.founder.bio.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="disciplines-heading" className="bg-cream py-16 sm:py-24">
+        <Container>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-deep">The combination</p>
+          <h2 id="disciplines-heading" className="mt-4 max-w-2xl font-serif text-4xl font-semibold text-ink">
+            Four things that rarely show up together.
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-stone">
+            This is the whole differentiator. Not credentials, not a methodology. Someone who has actually carried
+            the weekend and also knows how to build the system that carries it instead.
+          </p>
+          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {disciplines.map((d) => (
+              <li key={d.title} className="bg-white p-6">
+                <h3 className="font-serif text-2xl font-semibold text-ink">{d.title}</h3>
+                <div aria-hidden="true" className="mt-4 h-px w-10 bg-bronze" />
+                <p className="mt-4 text-sm leading-relaxed text-stone">{d.text}</p>
+              </li>
             ))}
           </ul>
         </Container>
       </section>
 
-      <section aria-labelledby="why-heading" className="py-16 sm:py-24">
+      <section aria-labelledby="why-heading" className="bg-white py-16 sm:py-24">
         <Container>
-          <SectionHead
-            id="why-heading"
-            eyebrow="Why Six33"
-            title={
-              <>
-                The name comes from
-                <br />
-                <em>Matthew 6:33.</em>
-              </>
-            }
-            text="Seek first the kingdom of God, and all these things will be provided. Faith first, family second, ministry third. Easy to say. Hard to keep when the ministry depends on you remembering everything."
-          />
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-deep">Why Six33</p>
+          <h2 id="why-heading" className="mt-4 max-w-2xl font-serif text-4xl font-semibold text-ink">
+            The name comes from Matthew 6:33.
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-stone">
+            Seek first the kingdom of God, and all these things will be provided. Faith first, family second,
+            ministry third. Easy to say. Hard to keep when the ministry depends on you remembering everything.
+          </p>
+          <div className="mt-12 grid gap-8 lg:grid-cols-3">
             {[
               {
                 title: "Nobody chose the chaos",
@@ -153,18 +116,22 @@ export default function AboutPage() {
                 title: "Order is what we are after",
                 text: "Not productivity for its own sake. Enough order that the ministry can keep working, the team can grow into it, and the leader still has something left for the people at home.",
               },
-            ].map((card, i) => (
-              <Reveal as="div" key={card.title} delay={i * 80} className="rounded-card bg-sand p-7">
-                <PixelArt seed={i + 60} className="h-16 w-32" />
-                <h3 className="mt-6 text-xl font-medium">{card.title}</h3>
+            ].map((card) => (
+              <article key={card.title} className="border-t border-line pt-6">
+                <h3 className="font-serif text-2xl font-semibold">{card.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-stone">{card.text}</p>
-              </Reveal>
+              </article>
             ))}
           </div>
         </Container>
       </section>
 
-      <VerseBlock />
+      <QuoteBand
+        image="/images/hero.jpg"
+        title="Faith First. Family Second. Ministry Third."
+        text="Seek first the kingdom of God, and all these things will be provided. Easy to say. Hard to keep when the ministry depends on you remembering everything."
+      />
+      <VerseBand />
       <FinalCta />
     </>
   );

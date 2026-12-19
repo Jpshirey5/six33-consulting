@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
 import Container from "@/components/Container";
-import Reveal from "@/components/Reveal";
-import PixelArt from "@/components/PixelArt";
-import SectionHead from "@/components/SectionHead";
-import EngagementCard from "@/components/EngagementCard";
-import BookingCta from "@/components/BookingCta";
+import MediaCard from "@/components/MediaCard";
+import SectionKicker from "@/components/SectionKicker";
 import Faq from "@/components/Faq";
 import FinalCta from "@/components/FinalCta";
-import { Eyebrow } from "@/components/Button";
+import BookingCta from "@/components/BookingCta";
 import { coreAreas, engagements, packetNote, teamNote } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -20,6 +18,9 @@ export const metadata: Metadata = {
   openGraph: { title: `Services | ${site.name}`, url: "/services" },
 };
 
+const areaImages = ["/images/worship.jpg", "/images/systems.jpg"];
+const engagementImages = ["/images/reset.jpg", "/images/rebuild.jpg", "/images/consulting.jpg"];
+
 export default function ServicesPage() {
   return (
     <>
@@ -29,75 +30,67 @@ export default function ServicesPage() {
           <>
             Two areas of work.
             <br />
-            <em>One place to start.</em>
+            One place to start.
           </>
         }
         text="Worship leadership and worship production. Most leaders start in one and find the other was part of the same problem."
+        image="/images/worship-crowd.jpg"
       />
 
-      {/* The two areas */}
-      <section aria-label="Areas of work" className="py-8">
+      <section aria-label="Areas of work" className="bg-white py-16 sm:py-24">
         <Container>
-          <div className="space-y-4">
+          <div className="space-y-16">
             {coreAreas.map((area, i) => (
-              <Reveal
-                key={area.slug}
-                as="article"
-                delay={i * 60}
-                className={`scroll-mt-24 rounded-card p-7 sm:p-10 ${i % 2 === 0 ? "bg-white" : "bg-sand"}`}
-              >
-                <div id={area.slug} className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-                  <div>
-                    <Eyebrow>{`0${i + 1}. ${area.name}`}</Eyebrow>
-                    <h2 className="mt-4 text-3xl sm:text-4xl">{area.headline}</h2>
-                    <PixelArt seed={i + 40} className="mt-8 h-20 w-40" />
-                  </div>
-                  <div>
-                    <p className="text-sm leading-relaxed text-ink sm:text-base">{area.summary}</p>
-                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.12em] text-bronze-deep">
-                      What this can include
-                    </p>
-                    <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                      {area.focus.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5 text-sm text-stone">
-                          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-bronze" />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-6 border-t border-line pt-5 text-sm font-medium text-ink sm:text-base">
-                      {area.outcome}
-                    </p>
-                    <BookingCta align="left" className="mt-8" />
-                  </div>
+              <article key={area.slug} id={area.slug} className="scroll-mt-24 grid gap-10 lg:grid-cols-2 lg:items-center">
+                <div className={`relative min-h-[320px] overflow-hidden ${i % 2 === 1 ? "lg:order-2" : ""}`}>
+                  <Image src={areaImages[i]} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                 </div>
-              </Reveal>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-deep">{area.name}</p>
+                  <h2 className="mt-4 font-serif text-3xl font-semibold text-ink sm:text-4xl">{area.headline}</h2>
+                  <p className="mt-5 text-sm leading-relaxed text-stone sm:text-base">{area.summary}</p>
+                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.12em] text-bronze-deep">
+                    What this can include
+                  </p>
+                  <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                    {area.focus.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5 text-sm text-stone">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-bronze" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 border-t border-line pt-5 text-sm font-medium text-ink sm:text-base">{area.outcome}</p>
+                  <BookingCta align="left" className="mt-8" />
+                </div>
+              </article>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* Engagements, named only */}
-      <section aria-labelledby="engagements-heading" className="py-16 sm:py-20">
+      <section aria-labelledby="engagements-heading" className="bg-cream py-16 sm:py-24">
         <Container>
-          <SectionHead
-            id="engagements-heading"
-            eyebrow="Ways we work together"
-            title={
-              <>
-                Three engagements.
-                <br />
-                <em>We pick the fit together.</em>
-              </>
-            }
-            text="Which one makes sense depends on what you are carrying. That is what the discovery call is for."
-          />
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-3">
-            {engagements.map((engagement) => (
-              <EngagementCard key={engagement.slug} engagement={engagement} />
+          <SectionKicker id="engagements-heading" kicker="Ways we work together" title="Three Engagements" />
+          <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-relaxed text-stone">
+            Which one makes sense depends on what you are carrying. That is what the discovery call is for.
+          </p>
+          <ul className="mt-12 grid gap-10 md:grid-cols-3">
+            {engagements.map((engagement, i) => (
+              <li key={engagement.slug} id={engagement.slug}>
+                <MediaCard
+                  href={site.bookingPath}
+                  image={engagementImages[i]}
+                  imageAlt=""
+                  title={engagement.name}
+                  meta={engagement.brief}
+                  text={engagement.format}
+                  cta="Book a discovery call"
+                />
+              </li>
             ))}
           </ul>
-          <p className="mx-auto mt-6 max-w-3xl text-center text-sm font-medium text-ink">{packetNote}</p>
+          <p className="mx-auto mt-8 max-w-3xl text-center text-sm font-medium text-ink">{packetNote}</p>
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-stone">{teamNote}</p>
           <BookingCta className="mt-10" />
         </Container>

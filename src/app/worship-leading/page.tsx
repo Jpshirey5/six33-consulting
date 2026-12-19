@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/PageIntro";
 import Container from "@/components/Container";
-import Reveal from "@/components/Reveal";
 import WorshipRequestForm from "@/components/WorshipRequestForm";
 import FinalCta from "@/components/FinalCta";
-import { Eyebrow } from "@/components/Button";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -48,36 +46,36 @@ export default function WorshipLeadingPage() {
           <>
             Need a worship leader for
             <br />
-            <em>a Sunday or special event?</em>
+            a Sunday or special event?
           </>
         }
         text="I come and lead your existing team. Send me the date and I will tell you within a day whether it is open."
+        image="/images/worship.jpg"
       />
 
-      <section aria-label="What to expect" className="py-8">
+      <section aria-label="What to expect" className="bg-white py-16">
         <Container>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {facts.map((f, i) => (
-              <Reveal as="li" key={f.label} delay={i * 80} className="rounded-card bg-white p-7 shadow-[0_1px_0_#e4e0dd]">
-                <Eyebrow>{f.label}</Eyebrow>
-                <p className="mt-4 font-heading text-xl font-medium text-ink">{f.title}</p>
-                <p className="mt-3 text-sm leading-relaxed text-stone">{f.text}</p>
-              </Reveal>
+          <ul className="grid gap-8 md:grid-cols-3">
+            {facts.map((f) => (
+              <li key={f.label}>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-bronze-deep">{f.label}</p>
+                <p className="mt-4 font-serif text-2xl font-semibold text-ink">{f.title}</p>
+                <div aria-hidden="true" className="mt-4 h-px w-10 bg-bronze" />
+                <p className="mt-4 text-sm leading-relaxed text-stone">{f.text}</p>
+              </li>
             ))}
           </ul>
-          <Reveal delay={240}>
-            <p className="mt-6 text-center text-sm text-stone">
-              I take a small number of guest dates each quarter, so dates tend to fill early.
-            </p>
-          </Reveal>
+          <p className="mt-8 text-center text-sm text-stone">
+            I take a small number of guest dates each quarter, so dates tend to fill early.
+          </p>
         </Container>
       </section>
 
-      <section aria-labelledby="request-heading" className="py-16 sm:py-20">
+      <section aria-labelledby="request-heading" className="bg-cream py-16 sm:py-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-            <Reveal>
-              <h2 id="request-heading" className="text-3xl text-ink sm:text-4xl">
+            <div>
+              <h2 id="request-heading" className="font-serif text-4xl font-semibold text-ink">
                 Fill out the request form
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-stone">
@@ -87,7 +85,7 @@ export default function WorshipLeadingPage() {
               <ol className="mt-10 space-y-6">
                 {steps.map((s) => (
                   <li key={s.n} className="flex gap-4">
-                    <span aria-hidden="true" className="font-heading text-2xl font-medium text-ink/30 lining-nums">
+                    <span aria-hidden="true" className="font-heading text-2xl font-medium text-ink/30">
                       {s.n}
                     </span>
                     <span>
@@ -97,10 +95,10 @@ export default function WorshipLeadingPage() {
                   </li>
                 ))}
               </ol>
-            </Reveal>
-            <Reveal delay={120} className="rounded-card bg-white p-6 shadow-[0_1px_0_#e4e0dd] sm:p-8">
+            </div>
+            <div className="bg-white p-6 sm:p-8">
               <WorshipRequestForm />
-            </Reveal>
+            </div>
           </div>
         </Container>
       </section>

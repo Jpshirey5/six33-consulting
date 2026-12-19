@@ -61,11 +61,11 @@ export default function BackToTop() {
       title="Back to top"
       aria-hidden={!shown}
       tabIndex={shown ? 0 : -1}
-      className={`fixed bottom-5 right-5 z-30 inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-white/95 shadow-lg shadow-ink/10 backdrop-blur transition-[opacity,transform] duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 sm:bottom-8 sm:right-8 ${
+      className={`fixed bottom-5 right-5 z-30 inline-flex h-12 w-12 items-center justify-center bg-ink text-white shadow-lg transition-[opacity,transform] duration-300 hover:-translate-y-0.5 hover:bg-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 sm:bottom-8 sm:right-8 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
       }`}
     >
-      <LogoMark size={26} />
+      <LogoMark size={26} variant="light" />
     </button>
   );
 }

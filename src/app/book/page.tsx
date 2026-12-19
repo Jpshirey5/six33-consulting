@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PageIntro from "@/components/PageIntro";
 import Container from "@/components/Container";
-import Reveal from "@/components/Reveal";
 import BookingFlow from "@/components/BookingFlow";
 import { site } from "@/lib/site";
 
@@ -22,18 +21,19 @@ export default function BookPage() {
           <>
             Let&rsquo;s talk about
             <br />
-            <em>what you are carrying.</em>
+            what you are carrying.
           </>
         }
         text="No pitch, no pressure. Just a real conversation about your ministry and where it is straining."
+        image="/images/leaders.jpg"
       />
 
-      <section className="pb-20 sm:pb-28" aria-labelledby="book-heading">
+      <section className="bg-white py-16 sm:py-24" aria-labelledby="book-heading">
         <Container>
           <h2 id="book-heading" className="sr-only">
             Book a discovery call
           </h2>
-          <Reveal className="mx-auto w-full max-w-2xl">
+          <div className="mx-auto w-full max-w-2xl bg-cream p-6 sm:p-8">
             <BookingFlow />
             <p className="mt-8 text-center text-sm leading-relaxed text-stone">
               Would rather just email?{" "}
@@ -45,7 +45,7 @@ export default function BookPage() {
               </a>{" "}
               goes straight to John.
             </p>
-          </Reveal>
+          </div>
         </Container>
       </section>
     </>

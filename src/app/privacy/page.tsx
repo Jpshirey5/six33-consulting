@@ -105,10 +105,10 @@ export default function PrivacyPage() {
         title="Privacy policy"
         text="Last updated October 2026. Plain language, because you should be able to tell what happens to your information without a lawyer."
       />
-      <Container className="pb-16">
+      <Container className="bg-cream py-16">
         <div className="mx-auto max-w-3xl space-y-4">
           {sections.map((s) => (
-            <section key={s.title} className="rounded-card bg-white p-7">
+            <section key={s.title} className="border border-line bg-white p-7">
               <h2 className="text-xl font-medium text-ink">{s.title}</h2>
               {s.body?.map((p) => (
                 <p key={p} className="mt-3 text-sm leading-relaxed text-stone">
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
             </section>
           ))}
 
-          <section className="rounded-card bg-white p-7">
+          <section className="border border-line bg-white p-7">
             <h2 className="text-xl font-medium text-ink">Questions</h2>
             <p className="mt-3 text-sm leading-relaxed text-stone">
               Email{" "}

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 
-const routes = ["", "/about", "/framework", "/who-we-serve", "/services", "/worship-leading", "/book", "/privacy"];
+const routes = ["", "/about", "/framework", "/who-we-serve", "/services", "/worship-leading", "/contact", "/book", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
