@@ -5,7 +5,7 @@ export const site = {
   tagline: "Faith First. Family Second. Ministry Third.",
   description:
     "Ministry and leadership consulting for church leaders. We help you bring your leadership, your teams, and your systems into order, so the ministry runs on more than one person holding everything together.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.six33consulting.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://six33-consulting.jpshirey5.workers.dev",
   email: "john@six33consulting.com",
   // Every "Book a discovery call" button points here, not straight at Calendly.
   // /book saves their details on this website first, then hands off to the calendar.
@@ -18,7 +18,7 @@ export const site = {
     location: "Tampa Bay, Florida",
     bio: [
       "John is a worship leader and ministry consultant with a heart for pastors and the families standing behind them. Called to ministry at age fourteen, he brings over 15 years of ministry experience, leading worship in churches across Florida, Virginia, and New York. He continues to serve in local church ministry today, helping leaders keep faith, family, and ministry in the right order.",
-      "John’s passion for helping leaders find balance comes from living it. As a husband, a dad, and the founder of Sermon Slide Pro, he knows firsthand how ministry, family, and work compete for the same hours. Through consulting, the Six33 Framework, and practical rhythms, he helps ministry leaders deepen their walk with God, stay present at home, and serve for the long haul. He lives in the Tampa Bay area with his wife of ten years, Julia, and their five children.",
+      "John’s passion for helping leaders find balance comes from living it. As a husband, a dad, and the founder of Boosted Technology Co., he knows firsthand how ministry, family, and work compete for the same hours. Through consulting, the Six33 Framework, and practical rhythms, he helps ministry leaders deepen their walk with God, stay present at home, and serve for the long haul. He lives in the Tampa Bay area with his wife of ten years, Julia, and their five children.",
     ],
   },
   verse: {

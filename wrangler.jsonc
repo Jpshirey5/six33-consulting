@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "six33",
+  "name": "six33-consulting",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -22,7 +22,7 @@
   // INTAKE_READ_TOKEN. Set it with `npx wrangler secret put INTAKE_READ_TOKEN`
   // rather than listing it here.
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://www.six33consulting.com",
+    "NEXT_PUBLIC_SITE_URL": "https://six33-consulting.jpshirey5.workers.dev",
     "NEXT_PUBLIC_BOOKING_URL": "https://calendly.com/six33consulting/30min"
   }
 }

@@ -41,9 +41,9 @@ export default function AboutPage() {
         eyebrow="About"
         title={
           <>
-            I understand ministry.
+            We understand ministry.
             <br />
-            I also understand systems.
+            We also understand systems.
           </>
         }
         text="Most people who understand church ministry do not think in systems. Most people who think in systems have never run a Sunday. Six33 exists in the overlap."
